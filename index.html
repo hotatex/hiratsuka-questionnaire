@@ -311,7 +311,6 @@
                     <span>痛みがない</span>
                     <span>最も強い痛み</span>
                 </div>
-                <div class="vas-value">0.0</div>
             </div>
 
             <div class="vas-item">
@@ -324,7 +323,6 @@
                     <span>痛みがない</span>
                     <span>最も強い痛み</span>
                 </div>
-                <div class="vas-value">0.0</div>
             </div>
 
             <div class="vas-item">
@@ -337,7 +335,6 @@
                     <span>痛みがない</span>
                     <span>最も強い痛み</span>
                 </div>
-                <div class="vas-value">0.0</div>
             </div>
 
             <div class="vas-item">
@@ -350,7 +347,6 @@
                     <span>痛みがない</span>
                     <span>最も強い痛み</span>
                 </div>
-                <div class="vas-value">0.0</div>
             </div>
 
             <button class="btn" onclick="goToMMAS()">次へ</button>
@@ -364,7 +360,7 @@
                 <div class="progress-dot"></div>
             </div>
 
-            <h1>生理中のQOL</h1>
+            <h1>生理中の生活について</h1>
             <p style="text-align: center; color: #666; margin-bottom: 30px;">
                 それぞれ最もよくあてはまる回答を1つ選んでください
             </p>
@@ -588,7 +584,6 @@
         document.querySelectorAll('.vas-slider-container').forEach(container => {
             const thumb = container.querySelector('.vas-thumb');
             const track = container.querySelector('.vas-track');
-            const valueDisplay = container.parentElement.querySelector('.vas-value');
             const vasType = container.dataset.vas;
 
             let isDragging = false;
@@ -602,7 +597,6 @@
                 vasValues[vasType] = value;
 
                 thumb.style.left = (percent * 100) + '%';
-                valueDisplay.textContent = value.toFixed(1);
             }
 
             // Touch events
@@ -714,10 +708,6 @@
 
             document.querySelectorAll('.vas-thumb').forEach(thumb => {
                 thumb.style.left = '0%';
-            });
-
-            document.querySelectorAll('.vas-value').forEach(display => {
-                display.textContent = '0.0';
             });
 
             // Reset MMAS
